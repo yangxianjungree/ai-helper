@@ -1,0 +1,23 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated output
+dist/
+build/
+coverage/
+.cache/
+tmp/
+90-automation/.runtime/
+
+# Local notes that should not enter version control
+00-inbox/_private/

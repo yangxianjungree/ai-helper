@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Helper · 整体架构脑图</title>
+  <style>
+    :root {
+      --bg: #f5f7fb; --panel: #ffffff; --ink: #152238; --muted: #5d6b82;
+      --line: #c9d3e3; --blue: #2764d8; --blue-soft: #eaf1ff;
+      --green: #17795d; --green-soft: #e9f7f1; --orange: #a45a00;
+      --orange-soft: #fff3df; --purple: #6f42a8; --purple-soft: #f3eafe;
+      --shadow: 0 12px 30px rgba(30, 50, 90, .08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    a { color: inherit; }
+    .page { max-width: 1440px; margin: 0 auto; padding: 32px 24px 56px; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: end; margin-bottom: 24px; }
+    h1, h2, h3 { margin: 0 0 8px; line-height: 1.25; }
+    h1 { font-size: clamp(28px, 4vw, 46px); letter-spacing: -.03em; }
+    h2 { font-size: 20px; } h3 { font-size: 16px; }
+    .subtitle { color: var(--muted); max-width: 780px; margin: 0; }
+    .version { white-space: nowrap; color: var(--muted); font-size: 13px; }
+    .map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+    .root { grid-column: 1 / -1; justify-self: center; width: min(520px, 100%); text-align: center; background: linear-gradient(135deg, #255ccb, #6a48b6); color: white; border-radius: 22px; padding: 24px; box-shadow: 0 20px 40px rgba(61, 77, 175, .24); position: relative; }
+    .root:after { content: ""; position: absolute; left: 50%; bottom: -20px; width: 2px; height: 20px; background: var(--line); }
+    .branch { position: relative; padding-top: 20px; }
+    .branch:before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 20px; background: var(--line); }
+    .card { height: 100%; background: var(--panel); border: 1px solid #e1e7f0; border-top: 4px solid var(--blue); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
+    .card.green { border-top-color: var(--green); } .card.orange { border-top-color: var(--orange); } .card.purple { border-top-color: var(--purple); }
+    .card p { color: var(--muted); margin: 0 0 12px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .links a { text-decoration: none; border-radius: 999px; padding: 4px 10px; background: var(--blue-soft); color: var(--blue); font-size: 13px; }
+    .green .links a { background: var(--green-soft); color: var(--green); } .orange .links a { background: var(--orange-soft); color: var(--orange); } .purple .links a { background: var(--purple-soft); color: var(--purple); }
+    .flow, .governance { margin-top: 22px; background: var(--panel); border: 1px solid #e1e7f0; border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+    .flowline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--blue); font-weight: 650; }
+    .step { background: var(--blue-soft); padding: 8px 12px; border-radius: 10px; } .arrow { color: var(--muted); }
+    .governance-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .governance-grid div { padding: 12px; border-radius: 12px; background: #f8faff; border: 1px solid #e2e9f7; }
+    .governance-grid strong { display: block; margin-bottom: 4px; }
+    footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 880px) { .map, .governance-grid { grid-template-columns: 1fr 1fr; } .root { grid-column: 1 / -1; } }
+    @media (max-width: 560px) { .page { padding: 24px 14px 40px; } header { display: block; } .version { margin-top: 8px; } .map, .governance-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div><h1>AI Helper</h1><p class="subtitle">一个把 AI 对话、知识、提示词、工作流、实验和项目上下文转化为可验证资产的个人研发系统。</p></div>
+      <div class="version">架构版本：v0.5.0 · 入口：<a href="../README.md">README.md</a></div>
+    </header>
+    <section class="map" aria-label="AI Helper 目录脑图">
+      <div class="root"><h2>AI 协作知识与实践系统</h2><div>捕获 → 验证 → 复用 → 复盘 → 演进</div></div>
+      <div class="branch"><article class="card"><h3>捕获层</h3><p>先记录，不让分类打断工作。</p><div class="links"><a href="../00-inbox/">00-inbox</a></div></article></div>
+      <div class="branch"><article class="card green"><h3>知识资产</h3><p>沉淀脱离单次任务后仍可复用的结论。</p><div class="links"><a href="../10-knowledge/">10-knowledge</a><a href="../10-knowledge/concepts/">概念</a><a href="../10-knowledge/troubleshooting/">排障</a></div></article></div>
+      <div class="branch"><article class="card purple"><h3>协作方法</h3><p>把有效的 AI 用法变成可复制的资产。</p><div class="links"><a href="../20-prompts/">20-prompts</a><a href="../30-workflows/">30-workflows</a><a href="../90-automation/">90-automation</a></div></article></div>
+      <div class="branch"><article class="card orange"><h3>验证层</h3><p>用实验和真实项目检验假设，而不是只保存聊天记录。</p><div class="links"><a href="../40-experiments/">40-experiments</a><a href="../50-projects/">50-projects</a></div></article></div>
+      <div class="branch"><article class="card"><h3>反馈层</h3><p>通过周期复盘发现高价值做法、失败模式和下一步。</p><div class="links"><a href="../60-reviews/">60-reviews</a><a href="../60-reviews/weekly/">周复盘</a><a href="../60-reviews/monthly/">月复盘</a></div></article></div>
+      <div class="branch"><article class="card purple"><h3>治理与演进层</h3><p>记录框架为什么变化，确保升级可追溯、可迁移、可回滚。</p><div class="links"><a href="../70-evolution/">70-evolution</a><a href="../70-evolution/decisions/">决策</a><a href="../70-evolution/migrations/">迁移</a></div></article></div>
+    </section>
+    <section class="flow"><h2>内容生命周期</h2><div class="flowline" aria-label="内容生命周期流程"><span class="step">捕获</span><span class="arrow">→</span><span class="step">归类</span><span class="arrow">→</span><span class="step">验证</span><span class="arrow">→</span><span class="step">发布</span><span class="arrow">→</span><span class="step">使用</span><span class="arrow">→</span><span class="step">复盘</span><span class="arrow">→</span><span class="step">升级 / 归档</span></div></section>
+    <section class="governance"><h2>框架或经验发生变化时</h2><div class="governance-grid"><div><strong>1. 记录</strong>在 decisions 中写清触发原因、旧做法和新做法。</div><div><strong>2. 标记</strong>受影响内容改为 needs-review 或 superseded。</div><div><strong>3. 迁移</strong>优先处理高频、高风险和多人依赖的资产。</div><div><strong>4. 保留</strong>在 CHANGELOG 和 migrations 中留下证据与结果。</div><div><strong>5. 验收</strong>验证入口、复用、项目恢复和人机协作交接能力。</div><div><strong>6. 对齐</strong>为需求、设计和代码保留当前版本、契约和验证证据。</div></div><p class="subtitle" style="margin-top:14px">详细规则见 <a href="architecture.md">architecture.md</a>、<a href="acceptance.md">acceptance.md</a>、<a href="ai-collaboration.md">ai-collaboration.md</a>、<a href="source-versioning.md">source-versioning.md</a>、<a href="compatibility.md">compatibility.md</a>，当前版本见 <a href="../70-evolution/framework-status.md">framework-status.md</a>。</p></section>
+    <footer>本页面不依赖外部资源，可直接双击打开；实际内容以仓库中的 Markdown 文档为准。</footer>
+  </main>
+</body>
+</html>
